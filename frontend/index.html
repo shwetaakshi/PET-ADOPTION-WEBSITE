@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PetHouse | Pet Adoption Landing Page</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero-header" id="home">
+    <nav class="navbar container">
+      <a class="brand" href="#home">
+        <span class="brand-mark">🐾</span>
+        <span>PetHouse</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#showcase">Pets</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a class="button button-secondary" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero-panel container">
+      <div class="hero-copy fade-up">
+        <p class="eyebrow">Your new best friend is waiting</p>
+        <h1>Let’s Find Your Friend</h1>
+        <p>Explore a friendly adoption experience with handpicked pets, charming profiles, and simple next steps to bring joy home.</p>
+        <div class="hero-actions">
+          <a href="#showcase" class="button button-primary">Start Here</a>
+          <a href="#how-it-works" class="button button-outline">Learn More</a>
+        </div>
+      </div>
+
+      <div class="hero-visual fade-up delay-1">
+        <div class="visual-card visual-card--dog">
+          <img src="assets/images/hero-dog.jpg" alt="Happy dog" />
+        </div>
+        <div class="visual-card visual-card--cat">
+          <img src="assets/images/hero-cat.jpg" alt="Friendly cat" />
+        </div>
+        <div class="hero-shape hero-shape--circle"></div>
+        <div class="hero-shape hero-shape--blob"></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="stats-bar container fade-up" id="about">
+    <div class="stats-card">
+      <div class="stat-icon"><i class="fa-solid fa-paw"></i></div>
+      <div>
+        <h3>115+</h3>
+        <p>Pets Available</p>
+      </div>
+    </div>
+    <div class="stats-card">
+      <div class="stat-icon"><i class="fa-solid fa-heart"></i></div>
+      <div>
+        <h3>58+</h3>
+        <p>Perfect Matches</p>
+      </div>
+    </div>
+    <div class="stats-card">
+      <div class="stat-icon"><i class="fa-solid fa-house"></i></div>
+      <div>
+        <h3>173+</h3>
+        <p>Adopted Families</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" id="how-it-works">
+    <div class="container">
+      <div class="section-heading fade-up">
+        <span class="section-label">How It Works</span>
+        <h2>Easy steps to welcome your new family member</h2>
+      </div>
+      <div class="workflow-grid">
+        <article class="workflow-card fade-up delay-1">
+          <span class="workflow-icon gradient-yellow"><i class="fa-solid fa-envelope-open-text"></i></span>
+          <h3>Subscribe</h3>
+          <p>Create your profile, share your home preferences, and get a tailored pet list.</p>
+        </article>
+        <article class="workflow-card fade-up delay-2">
+          <span class="workflow-icon gradient-pink"><i class="fa-solid fa-paw"></i></span>
+          <h3>Find Your Pet</h3>
+          <p>Browse friendly pets with clear profiles and personality details.</p>
+        </article>
+        <article class="workflow-card fade-up delay-3">
+          <span class="workflow-icon gradient-blue"><i class="fa-solid fa-handshake-angle"></i></span>
+          <h3>Have a Meeting</h3>
+          <p>Schedule a visit or video call to make the adoption decision with confidence.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--showcase" id="showcase">
+    <div class="container">
+      <div class="section-heading fade-up">
+        <span class="section-label">Pet Showcase</span>
+        <h2>What Our Pets Look Like</h2>
+      </div>
+      <div class="pet-grid" id="petGrid"></div>
+    </div>
+  </section>
+
+  <section class="section section--faq" id="faq">
+    <div class="container">
+      <div class="section-heading fade-up">
+        <span class="section-label">FAQ</span>
+        <h2>Questions from future pet parents</h2>
+      </div>
+      <div class="faq-list fade-up delay-1">
+        <article class="faq-card">
+          <button class="faq-question">How do I start the adoption process? <i class="fa-solid fa-chevron-down"></i></button>
+          <div class="faq-answer">
+            <p>Browse our pet showcase, select a profile you love, and contact us through the form. We will help you schedule an introduction.</p>
+          </div>
+        </article>
+        <article class="faq-card">
+          <button class="faq-question">Are the pets vaccinated?</button>
+          <div class="faq-answer">
+            <p>Yes, all listed pets have completed their basic vaccinations and health checks before adoption.</p>
+          </div>
+        </article>
+        <article class="faq-card">
+          <button class="faq-question">Can I adopt more than one pet?</button>
+          <div class="faq-answer">
+            <p>Absolutely! We support multi-pet adoption and can recommend the best matches for your home.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--contact" id="contact">
+    <div class="container contact-panel fade-up">
+      <div class="contact-copy">
+        <span class="section-label section-label--light">Contact</span>
+        <h2>Ready to meet your new best friend?</h2>
+        <p>Send a message and our adoption team will reach out soon with personalized support.</p>
+        <div class="contact-stats">
+          <div>
+            <strong>24/7</strong>
+            <p>Support</p>
+          </div>
+          <div>
+            <strong>Fast</strong>
+            <p>Response</p>
+          </div>
+        </div>
+      </div>
+      <form id="contactForm" class="contact-form">
+        <div class="form-row">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" required />
+        </div>
+        <div class="form-row">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required />
+        </div>
+        <div class="form-row">
+          <label for="subject">Subject</label>
+          <select id="subject" name="subject" required>
+            <option value="">Choose a topic</option>
+            <option>Adoption inquiry</option>
+            <option>Pet profile questions</option>
+            <option>Visiting details</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Tell us what you need" required></textarea>
+        </div>
+        <button type="submit" class="button button-primary">Send Message</button>
+        <p class="form-feedback" id="formFeedback"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">PetHouse</p>
+        <p>Match pets with loving homes through a happy, caring experience.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#showcase">Pets</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-social">
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

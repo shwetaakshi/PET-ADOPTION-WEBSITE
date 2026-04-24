@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pet Details - Pet Adoption</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar container">
+      <a href="index.html" class="brand">Paws &amp; Hearts</a>
+      <ul class="nav-links">
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="index.html#pets">Pets</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <a class="button button-primary" href="index.html">Back</a>
+    </nav>
+  </header>
+
+  <main class="container pet-detail-page">
+    <section class="pet-detail-grid">
+      <div class="pet-detail-card card-soft" id="petDetailCard">
+        <div class="pet-image-wrapper">
+          <img id="petImage" src="" alt="Pet image" />
+        </div>
+        <div class="pet-detail-content">
+          <h1 id="petName">Loading...</h1>
+          <p class="pet-meta" id="petMeta"></p>
+          <p id="petDescription"></p>
+        </div>
+      </div>
+
+      <form id="adoptionForm" class="adoption-form card-soft">
+        <h2>Adoption Form</h2>
+        <p>Complete the form to begin the adoption process for this pet.</p>
+        <label>
+          <span>Name</span>
+          <input type="text" id="applicantName" placeholder="Your name" required />
+        </label>
+        <label>
+          <span>Email</span>
+          <input type="email" id="applicantEmail" placeholder="you@example.com" required />
+        </label>
+        <label>
+          <span>Phone</span>
+          <input type="tel" id="applicantPhone" placeholder="(555) 123-4567" required />
+        </label>
+        <label>
+          <span>Address</span>
+          <input type="text" id="applicantAddress" placeholder="Your address" required />
+        </label>
+        <label>
+          <span>Why do you want to adopt?</span>
+          <textarea id="adoptionReason" rows="5" placeholder="Tell us why you'd be a great pet parent" required></textarea>
+        </label>
+        <button type="submit" class="button button-primary">Submit Adoption Request</button>
+        <div id="adoptionFeedback" class="form-feedback"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Paws &amp; Hearts. Designed for happy homes.</p>
+    </div>
+  </footer>
+
+  <script>
+    const API_BASE = "http://localhost:5000";
+    const petImage = document.getElementById("petImage");
+    const petName = document.getElementById("petName");
+    const petMeta = document.getElementById("petMeta");
+    const petDescription = document.getElementById("petDescription");
+    const adoptionForm = document.getElementById("adoptionForm");
+    const adoptionFeedback = document.getElementById("adoptionFeedback");
+
+    const params = new URLSearchParams(window.location.search);
+    const petId = params.get("id");
+
+    const loadPet = async () => {
+      if (!petId) {
+        petName.textContent = "Pet not found";
+        petDescription.textContent = "Please open this page from the pet listing.";
+        return;
+      }
+      try {
+        const response = await fetch(`${API_BASE}/pets/${petId}`);
+        if (!response.ok) throw new Error("Pet not available");
+        const pet = await response.json();
+        petImage.src = pet.image;
+        petImage.alt = pet.name;
+        petName.textContent = pet.name;
+        petMeta.textContent = `${pet.age} years • ${pet.breed} • ${pet.type}`;
+        petDescription.textContent = pet.description;
+      } catch (error) {
+        petName.textContent = "Unable to load pet details";
+        petDescription.textContent = "If the problem persists, check that the backend server is running.";
+      }
+    };
+
+    adoptionForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      adoptionFeedback.textContent = "";
+
+      const name = document.getElementById("applicantName").value.trim();
+      const email = document.getElementById("applicantEmail").value.trim();
+      const phone = document.getElementById("applicantPhone").value.trim();
+      const address = document.getElementById("applicantAddress").value.trim();
+      const reason = document.getElementById("adoptionReason").value.trim();
+
+      if (!name || !email || !phone || !address || !reason) {
+        adoptionFeedback.textContent = "Please complete all fields before submitting.";
+        adoptionFeedback.style.color = "#d15a5a";
+        return;
+      }
+
+      try {
+        const response = await fetch(`${API_BASE}/adopt`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ petId, name, email, phone, address, reason }),
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.message || "Request failed");
+        adoptionFeedback.textContent = result.message;
+        adoptionFeedback.style.color = "#2a6c49";
+        adoptionForm.reset();
+      } catch (error) {
+        adoptionFeedback.textContent = error.message;
+        adoptionFeedback.style.color = "#d15a5a";
+      }
+    });
+
+    loadPet();
+  </script>
+</body>
+</html>

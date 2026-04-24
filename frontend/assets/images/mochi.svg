@@ -1,0 +1,13 @@
+<svg width="900" height="900" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="900" fill="#f0e6ff"/>
+  <circle cx="450" cy="450" r="350" fill="#fff" opacity="0.3"/>
+  <text x="450" y="430" font-family="Arial, sans-serif" font-size="56" fill="#7a6b8d" text-anchor="middle" font-weight="bold">
+    🐱 Mochi
+  </text>
+  <text x="450" y="500" font-family="Arial, sans-serif" font-size="28" fill="#7a6b8d" text-anchor="middle">
+    Scottish Fold Cat
+  </text>
+  <text x="450" y="550" font-family="Arial, sans-serif" font-size="18" fill="#b5a6c7" text-anchor="middle">
+    Replace with Mochi's image
+  </text>
+</svg>
